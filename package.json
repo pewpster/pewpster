@@ -1,0 +1,47 @@
+{
+  "name": "bearshield-vault",
+  "version": "1.0.0",
+  "description": "BearShield: Multi-Regime Adaptive Yield Engine for Solana - Ranger Finance Hackathon",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/src/bot/index.js",
+    "dev": "ts-node src/bot/index.ts",
+    "setup:devnet": "ts-node scripts/setup-vault.ts --cluster devnet",
+    "setup:mainnet": "ts-node scripts/setup-vault.ts --cluster mainnet-beta",
+    "add-adaptors": "ts-node scripts/add-adaptors.ts",
+    "init-strategies": "ts-node scripts/init-strategies.ts",
+    "lint": "eslint src --ext .ts",
+    "test": "jest"
+  },
+  "keywords": ["solana", "defi", "yield", "vault", "ranger", "bearshield"],
+  "author": "Rich (thunninisec)",
+  "license": "MIT",
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.29.0",
+    "@drift-labs/sdk": "^2.99.0",
+    "@jup-ag/api": "^6.0.0",
+    "@pythnetwork/hermes-client": "^1.2.0",
+    "@solana/web3.js": "^1.95.0",
+    "@voltr/vault-sdk": "^0.1.0",
+    "axios": "^1.6.0",
+    "bn.js": "^5.2.1",
+    "bs58": "^5.0.0",
+    "decimal.js": "^10.4.3",
+    "dotenv": "^16.3.1",
+    "node-cron": "^3.0.3",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.5",
+    "@types/node": "^20.11.0",
+    "@types/node-cron": "^3.0.11",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

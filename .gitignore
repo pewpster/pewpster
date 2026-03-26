@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.keypair.json
+*.key
+*.pem
+backtest/data/
+backtest/__pycache__/
+backtest/*.pyc
+backtest/.venv/
+*.log
+logs/
