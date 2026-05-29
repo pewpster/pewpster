@@ -1,0 +1,55 @@
+# lead_qual
+
+Find local businesses with weak or missing websites, score them by "opportunity,"
+and write a ranked CSV you can work top-down as a call list.
+
+It searches Google Places (Text Search, New API) for businesses by niche + area,
+then fetches each site and looks for pain signals: no site at all, dead/broken,
+just-a-Facebook-page, parked placeholder, no HTTPS, not mobile-responsive, slow,
+or a stale copyright footer. Optionally adds a real mobile Lighthouse score.
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+
+export GOOGLE_MAPS_API_KEY="..."   # required — Places API (New) must be enabled
+export PAGESPEED_API_KEY="..."     # optional — only needed for --pagespeed
+```
+
+## Usage
+
+```bash
+# basic scan, one or more niches in one area
+python lead_qualifier.py \
+    --niche "roofing contractors" "landscaping" "med spa" \
+    --area "Howell, Michigan" \
+    --out prospects.csv
+
+# add real mobile Lighthouse scores (slower, ~1 request per site)
+python lead_qualifier.py --niche "dentist" --area "Brighton, MI" --pagespeed
+```
+
+### Options
+
+| Flag | Default | Meaning |
+|------|---------|---------|
+| `--niche` | (required) | One or more search niches |
+| `--area` | (required) | Area string, e.g. `"Howell, Michigan"` |
+| `--out` | `prospects.csv` | Output CSV path |
+| `--pagespeed` | off | Add mobile Lighthouse scores via PageSpeed Insights |
+| `--per-niche` | 60 | Max places per niche (20 / 40 / 60) |
+
+## Scoring
+
+Each prospect gets an `opportunity` score 0–100 — higher means more pain, which
+means a better pitch hook. A broken/dead site scores highest (they think they
+have a site and it's failing them); a clean modern site scores lowest. The script
+prints the top 10 to call first and flags everything ≥ 70 as "hot."
+
+## Cost note
+
+Text Search (New) with this field mask returns `websiteUri`/phone/rating in the
+search call, so it avoids a separate Place Details request per business — roughly
+half the bill. It's still the priciest SKU tier (~$25–35 / 1000 searches). Keep
+the field mask tight and check current Google pricing, which changes.
