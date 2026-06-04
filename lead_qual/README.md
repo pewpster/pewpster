@@ -12,9 +12,26 @@ or a stale copyright footer. Optionally adds a real mobile Lighthouse score.
 
 ```bash
 pip install -r requirements.txt
+```
 
-export GOOGLE_MAPS_API_KEY="..."   # required — Places API (New) must be enabled
-export PAGESPEED_API_KEY="..."     # optional — only needed for --pagespeed
+Set your API key. It must be the **Places API (New)**, enabled in a Google Cloud
+project with billing attached.
+
+**macOS / Linux (current shell only):**
+```bash
+export GOOGLE_MAPS_API_KEY="..."   # required
+export PAGESPEED_API_KEY="..."     # optional — only for --pagespeed
+```
+
+**Windows PowerShell (current window only):**
+```powershell
+$env:GOOGLE_MAPS_API_KEY="..."
+```
+
+**Windows — save it permanently** (so you don't re-set it every window; reopen the
+terminal afterward for it to take effect):
+```powershell
+setx GOOGLE_MAPS_API_KEY "your-key-here"
 ```
 
 ## Usage
@@ -29,6 +46,14 @@ python lead_qualifier.py \
 # add real mobile Lighthouse scores (slower, ~1 request per site)
 python lead_qualifier.py --niche "dentist" --area "Brighton, MI" --pagespeed
 ```
+
+> **Tip — softer niches score higher.** Trades that are less web-savvy tend to
+> have weaker or missing sites, so they fill the "hot" bucket faster than, say,
+> roofers. Good ones to try: `"landscaping" "tree service" "house cleaning"
+> "auto repair" "junk removal" "pressure washing" "handyman"`.
+>
+> Each run overwrites `--out`, so use a distinct name per run (e.g.
+> `roofing-howell.csv`) if you want to keep results.
 
 ### Options
 

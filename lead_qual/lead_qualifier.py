@@ -156,10 +156,6 @@ def analyze_website(pros: Prospect, do_psi: bool, psi_key: Optional[str]) -> Non
         pros.reasons.append(f"Web presence is just {host} — no real site")
         return
 
-    pros.is_https = url.lower().startswith("https://")
-    if not pros.is_https:
-        pros.reasons.append("No HTTPS")
-
     try:
         t0 = time.time()
         r = requests.get(url, headers={"User-Agent": UA}, timeout=15,
@@ -174,6 +170,13 @@ def analyze_website(pros: Prospect, do_psi: bool, psi_key: Optional[str]) -> Non
         pros.site_status = "dead"
         pros.reasons.append(f"Website returns {r.status_code}")
         return
+
+    # Judge HTTPS from where the request actually LANDED, not the URL Google has
+    # on file. Many listings store an old http:// address that now redirects to
+    # https://, which would otherwise read as a false "No HTTPS".
+    pros.is_https = r.url.lower().startswith("https://")
+    if not pros.is_https:
+        pros.reasons.append("No HTTPS")
 
     html = r.text or ""
     low = html.lower()
